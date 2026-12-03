@@ -110,6 +110,17 @@ export default function LoanBar({
       </button>
       {open && (
         <section className="ws-card ws-float loan-card" aria-label="Choose the loan">
+          {loan && (
+            <p className="hf-formula">
+              <b>Health factor</b> = {show(loan.collateral_avax, 4)} AVAX ×{" "}
+              {show(loan.avax_usd)} USD × {show(loan.threshold_pct)}% ÷{" "}
+              {show(loan.debt_usd)} USD = <b>{show(loanHf(loan), 3)}</b>
+              <small>
+                Collateral value × liquidation threshold ÷ debt. Aave computes it
+                and may liquidate the loan below 1.
+              </small>
+            </p>
+          )}
           <p className="hint">
             Tests run on this loan. It opens with our own loan on Aave v3 Fuji,
             read live. Load yours from Aave, read-only, or type the numbers.

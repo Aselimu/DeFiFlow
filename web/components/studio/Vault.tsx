@@ -301,7 +301,9 @@ export default function Vault({
             <>
               <div className="hf-big">
                 <div>
-                  <small>Health factor on Aave</small>
+                  <small title="Collateral value × liquidation threshold ÷ debt. Below 1, Aave may liquidate the loan.">
+                    Health factor on Aave
+                  </small>
                   <b>{showHf(data.hf)}</b>
                 </div>
                 <span className={"status-tag " + (safe ? "pass" : "fail")}>
@@ -325,6 +327,10 @@ export default function Vault({
                   </dd>
                 </div>
               </dl>
+              <p className="footnote">
+                Aave computes it: collateral value × liquidation threshold ÷
+                debt. Below 1 the loan can be liquidated.
+              </p>
             </>
           )}
           {!data.debt && !data.guard ? (

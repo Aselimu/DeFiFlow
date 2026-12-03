@@ -1202,3 +1202,16 @@ small.fail {
   line-height: 1.4;
   color: var(--muted);
 }
+.hf-formula {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--soft, #f3f4f6);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.hf-formula small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}

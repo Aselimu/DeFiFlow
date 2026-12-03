@@ -89,6 +89,12 @@ N/A: we run on C-Chain.
 
 **Borrowing against AVAX is easy. Surviving the next crash is not.**
 
+**The health factor** decides when a loan is liquidated. Aave computes it, not DeFiFlow:
+
+> Health factor = collateral value in USD × liquidation threshold ÷ debt in USD
+
+Aave prices the collateral with Chainlink. When AVAX falls, the health factor falls with it. Below 1, anyone may liquidate the loan and the borrower pays a penalty. Repaying debt or adding collateral raises it. Example: 0.25 AVAX at 6.10 USD with an 86% threshold against 0.72 USD of debt gives 0.25 × 6.10 × 0.86 ÷ 0.72 ≈ 1.82. Every rule in a plan is a health factor range, and `AaveGuard` reads the live value from Aave.
+
 We replayed real hourly AVAX prices against a loan that starts at health factor 1.25, under Aave v3's current AVAX rules. Without a plan:
 
 | Window | AVAX fell | Liquidated |
