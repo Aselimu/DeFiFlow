@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "defiflow",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["demo.py"],
+      "port": 3000
+    }
+  ]
+}

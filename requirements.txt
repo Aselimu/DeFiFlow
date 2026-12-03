@@ -1,0 +1,7 @@
+fastapi==0.128.0
+pydantic==2.12.5
+anthropic==0.84.0
+uvicorn==0.40.0
+python-dotenv>=1.0,<2
+httpx==0.28.1
+eth-account==0.13.7
