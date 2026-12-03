@@ -85,7 +85,7 @@ The code of `AaveGuard` on Fuji was compared with our build and matched.
 
 N/A: we run on C-Chain.
 
-## 4. Problem
+## 5. Problem
 
 **Borrowing against AVAX is easy. Surviving the next crash is not.**
 
@@ -114,7 +114,7 @@ That is five crises out of five, and again last month, when the health factor on
 - **A bot or an AI agent** needs permission to spend. "Repay at most 120 USD" in a prompt or a config file is a request, not a limit.
 - **A plan nobody tested** can fail when it is needed. With 100 AVAX at 15 USD and an 876 USD loan, a 30% fall takes the health factor from 1.25 to 0.875. Repaying 120 USD only brings it back to 1.01, below the 1.05 target. DeFiFlow shows this before the crash.
 
-## 5. Solution
+## 6. Solution
 
 1. The user loads an Aave v3 loan by address or wallet, or types one. Every test runs on it.
 2. The user builds a flow on the canvas or describes a goal. The agent drafts a flow, and the server rejects any proposal above the budget.
@@ -143,7 +143,7 @@ That is five crises out of five, and again last month, when the health factor on
 
 The plan is at its starting point. The price, the split between free and paid, and willingness to pay will be tested in the first ten conversations. There are no paying users yet, and subscriptions and trading are not built.
 
-## 6. Demo
+## 7. Demo
 
 TODO: screenshots of the key screens in `docs/assets/`.
 
@@ -159,7 +159,7 @@ TODO: screenshots of the key screens in `docs/assets/`.
 
 Without a wallet: the home page replays the FTX collapse, **Backtest** tests your own flow, **Time machine** in the playground lights up the path the flow takes, and **On-chain** checks the transactions live on Fuji. **Crash-proof it** lets the agent backtest and improve the flow.
 
-## 7. Architecture
+## 8. Architecture
 
 ```mermaid
 flowchart LR
@@ -199,7 +199,7 @@ flowchart LR
 
 **Design decisions:** the reserve is the budget, so there is no separate limit to bypass. The loan stays in the owner's Aave account and the contract gets no permission over it: anyone may repay or supply for someone else on Aave, so nothing more is needed. Triggering is open to anyone because the caller controls nothing about the outcome. There is no price drill. A rule with a threshold above the current health factor runs on the live loan instead.
 
-### 7.1 Security and risks
+### 8.1 Security and risks
 
 Unaudited testnet code. Tests named below are in `web/scripts/guard.test.mjs` and run on a local fork of Fuji, against the real Aave v3 code and state there.
 
@@ -217,7 +217,7 @@ Unaudited testnet code. Tests named below are in `web/scripts/guard.test.mjs` an
 
 **Static analysis:** Not run.
 
-## 8. Tech stack
+## 9. Tech stack
 
 | Layer | Technology | Why this choice |
 |---|---|---|
@@ -228,7 +228,7 @@ Unaudited testnet code. Tests named below are in `web/scripts/guard.test.mjs` an
 | AI / ML | Claude (`claude-opus-5-5`) with tool use | The model can test its own drafts |
 | Blockchain | Avalanche Fuji C-Chain | See section 2 |
 
-## 9. AI and agents
+## 10. AI and agents
 
 - **Model(s) and provider:** Claude by Anthropic (`claude-opus-5-5`, set by `ANTHROPIC_MODEL`) and needs `ANTHROPIC_API_KEY`. Without a key the chat says that it is off, and the rest of the app works. If Claude fails, the chat shows the error. Nothing stands in for the model. `python scripts/check_agent.py` runs 13 requests against the live API; all 13 passed on 3 Dec 2026 with `claude-opus-5-5`.
 - **What the AI decides on its own:** Whether a message asks for a new flow, a revision or an answer, and what the draft contains. A new flow goes straight to the canvas; a human applies every revision and signs every transaction.
@@ -236,7 +236,7 @@ Unaudited testnet code. Tests named below are in `web/scripts/guard.test.mjs` an
 - **Agent loop:** One loop per chat message, at most 12 model turns, 8 drafts, 3 mainnet reads and 3 minutes. Rejected drafts go back to the model with the reason. The guardian checks loans every 6 seconds as its own process, or during requests on Vercel, at most 25 loans and 100 transactions a day.
 - **Guardrails:** Schema and graph validation, a server-side budget check after every agent reply, simulation before applying, loan lookups only for an address the user typed in the chat, a wallet signature to approve, and the reserve limit in the contract.
 
-## 10. Getting started
+## 11. Getting started
 
 **Prerequisites:** Python 3.11+, Node.js 22.13+, and a wallet with Fuji test AVAX from https://build.avax.network/console/primary-network/faucet. Commands are for Windows PowerShell.
 
@@ -267,7 +267,7 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 
 **Tests:** `python -m pytest -q` covers the stress test, the backtest, the guardian, the Aave reader (against a scripted RPC), flow validation, agent, budget gate, alerts and rule conversion (needs `pip install pytest`). `npm.cmd --prefix web run test:contract` covers every contract function that moves funds, including failure paths, on a local fork of Fuji (it needs internet access), and the wallet code.
 
-## 11. Project structure
+## 12. Project structure
 
 ```text
 .
@@ -282,7 +282,7 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 └── hackathon.json   facts for the jury and the judge tool
 ```
 
-## 12. What works, what does not
+## 13. What works, what does not
 
 | Feature | Status | Notes |
 |---|---|---|
@@ -315,7 +315,7 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 2. Support loans with several collaterals, alerts in each user's own Telegram, and a "sell AVAX and repay" block, then trading workflows.
 3. Get a security review, then protect loans on mainnet.
 
-## 13. Team
+## 14. Team
 
 | Name | Role in this project | GitHub | Contact (X / LinkedIn) |
 |---|---|---|---|
@@ -323,14 +323,14 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 
 **After the hackathon:** DeFiFlow is built by one person, who plans to keep going if users ask for it. The first ten conversations decide what gets built next.
 
-## 14. Anything else
+## 15. Anything else
 
 The contract test forks Fuji at a live block and runs the deployed Aave v3 code: a stranger's `protect` call repays a real Aave loan from the approved reserve, and the owner gets the rest back.
 
-## 15. License
+## 16. License
 
 MIT, see [LICENSE](LICENSE).
 
 ---
 
-<sub>Built at the DeFi Hackathon by 4Vision × Team1 Türkiye, see section 4 for what was written when. Uses the structure of the <a href="https://github.com/Zireaelst/defi-hackathon-template">DeFi Hackathon template</a>, based on the <a href="https://github.com/Team1-Turkiye/hackathon-template">Team1 Türkiye hackathon template</a>.</sub>
+<sub>Built at the DeFi Hackathon by 4Vision × Team1 Türkiye. Uses the structure of the <a href="https://github.com/Zireaelst/defi-hackathon-template">DeFi Hackathon template</a>, based on the <a href="https://github.com/Team1-Turkiye/hackathon-template">Team1 Türkiye hackathon template</a>.</sub>
