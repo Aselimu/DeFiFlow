@@ -28,13 +28,6 @@ export const tokenAbi = parseAbi([
   "function allowance(address, address) view returns (uint256)",
   "function approve(address, uint256) returns (bool)",
 ]);
-// The earlier vault held its own test loan. Only its owner's exit is kept here.
-export const oldVaultAbi = parseAbi([
-  "struct Position { uint256 collateral; uint256 debt; uint256 stressBps; uint256 reserveUsd; uint256 reserveAvax; bytes32 planHash; }",
-  "function getPosition(address) view returns (Position)",
-  "function close()",
-]);
-
 export type VaultPlan = {
   rules: { hfMin: string; hfMax: string; action: number; amount: string }[];
   reserve_usdc: string;
@@ -111,16 +104,6 @@ export const allowance = (owner: Address, spender: Address) =>
     functionName: "allowance",
     args: [owner, spender],
   });
-
-export async function hasOldPosition(address: Address, owner: Address) {
-  const p = await reader.readContract({
-    address,
-    abi: oldVaultAbi,
-    functionName: "getPosition",
-    args: [owner],
-  });
-  return p.debt > 0n;
-}
 
 export async function send(
   address: Address,

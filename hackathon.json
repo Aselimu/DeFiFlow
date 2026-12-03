@@ -35,16 +35,16 @@
       "verified": false
     },
     {
-      "name": "GuardedVault (second version)",
-      "role": "Earlier version, source in contracts/v2. Holds AVAX collateral, issues the tUSD test loan, reads Chainlink AVAX/USD, stores the approved rules and enforces the locked reserve. Replaced by AaveGuard.",
+      "name": "GuardedVault (retired, second version)",
+      "role": "Retired prototype, not used by the product. Earlier version, source in contracts/v2. Holds AVAX collateral, issues the tUSD test loan, reads Chainlink AVAX/USD, stores the approved rules and enforces the locked reserve. The loan was a worthless test token and the price falls were drills set by the owner.",
       "chainId": 43113,
       "address": "0x8c54671D015be946aeBB7c166D1d37F818d4789f",
       "deployTx": "0x28fa1ab4a7593011d60461babf243978de8663d9fcd1db3a844b8fac0223c6a9",
       "verified": false
     },
     {
-      "name": "GuardedVault (first version)",
-      "role": "First version, source in contracts/v1. Holds AVAX collateral, issues the tUSD test loan, stores the approved rules and enforces the locked reserve. Extends ReportRegistry.",
+      "name": "GuardedVault (retired, first version)",
+      "role": "Retired prototype, not used by the product. First version, source in contracts/v1. Holds AVAX collateral, issues the tUSD test loan, stores the approved rules and enforces the locked reserve. Extends ReportRegistry. The loan was a worthless test token and the price falls were drills set by the owner.",
       "chainId": 43113,
       "address": "0xaA28fDB17C79691B107d2493CF6dB87d31D32bfA",
       "deployTx": "0xa40d3af6d45b7db7401c7193b3f9421356d38590780f4f1803e88e2046e565b1",
@@ -76,53 +76,10 @@
       "what": "The guardian agent triggers the next protection from its own wallet, without a human signature: 0.13 USDC repaid, health factor 1.5096 to 1.7821",
       "chainId": 43113,
       "txHash": "0xe39b54cb2b1524ad2ebec9b04f17d30cfc322147bea2e462bae1dc11844dd420"
-    },
-    {
-      "what": "Second vault: owner sends 0.1 test AVAX, borrows 0.388 tUSD at the Chainlink price and approves the plan. 0.104 tUSD of it is locked as the reserve",
-      "chainId": 43113,
-      "txHash": "0xaf3bebcdcadda21a9a66786fb2ff3a1c3baa9007ea8418ed549f08f715aed952"
-    },
-    {
-      "what": "Second vault: owner starts a 30% price drill on their own position, health factor 0.875",
-      "chainId": 43113,
-      "txHash": "0x33d8b77cabe06aa10960432348a0bb6673fff95f7ab0cccd323174efe7c2cc96"
-    },
-    {
-      "what": "Second vault: owner triggers protection: 0.0647 tUSD repaid from the reserve, health factor 0.875 to 1.05",
-      "chainId": 43113,
-      "txHash": "0x6b3f61cf38f95df3427e8f7d216ceea618a9f66cee1279634fa1651de369a26d"
-    },
-    {
-      "what": "Second vault: the guardian agent triggers the second rule from its own wallet, without a human signature: 0.0199 tUSD repaid, health factor 1.051 to 1.120",
-      "chainId": 43113,
-      "txHash": "0x7bf05191ba13f4f022a81c0f6177ec8841822f1b9e3ede855d1be9d550b6a8b9"
-    },
-    {
-      "what": "First vault: owner deposits 0.12 test AVAX, borrows 0.9 tUSD and approves the plan and reserve",
-      "chainId": 43113,
-      "txHash": "0xd6f021af5f4cec0d200aa7c8d8c955114ba8812575dea260e088f8b8be6c6087"
-    },
-    {
-      "what": "First vault: owner lowers the test price of their own position by 30%",
-      "chainId": 43113,
-      "txHash": "0x8449ca415456222548dd083c9eb0887894025cf7a7c85cb1300ab2117632d00e"
-    },
-    {
-      "what": "First vault: protection adds 0.02 AVAX from the reserve, health factor 0.875 to 1.05",
-      "chainId": 43113,
-      "txHash": "0x58d6a9fdcf4d1153a6516e826549f2adae7ddfd56f996df737347a2906ed0f66"
-    },
-    {
-      "what": "Owner closes the position in the first vault, 0.12 test AVAX returns",
-      "chainId": 43113,
-      "txHash": "0x9be09da00294e78062b225abeb9ef3b6077649b50fa20cde673d14f0d5fea4a9"
     }
   ],
   "mocked": [
-    "Until the user loads an Aave loan or types one, tests run on an example loan (100 AVAX, health factor 1.25), labelled EXAMPLE LOAN. The home page replay always uses it.",
-    "The stress test is a what-if calculation on the chosen loan, not a market forecast. The backtest replays saved real hourly AVAX/USDT prices, scaled to the loan's AVAX price, with Aave's 9% mainnet penalty and without partial liquidation, interest, gas or slippage.",
-    "On-chain protection runs on the Fuji testnet with test AVAX and test USDC.",
-    "The two earlier vaults (GuardedVault) used a worthless test token as the loan, and their price falls were drills set by the owner."
+    "The sample plan on the home and backtest pages uses an example loan (100 AVAX, 876 USD of debt, health factor 1.25), labelled EXAMPLE LOAN. The playground opens with a real loan read live from Aave v3 on Fuji."
   ],
   "aiTools": "Claude Code for the contract, tests, API, frontend and documentation of the current version. TODO: name the tools used for the first version."
 }

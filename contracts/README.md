@@ -2,7 +2,7 @@
 
 - `AaveGuard.sol`: approved rules and the locked reserve for a loan that stays in the owner's Aave v3 account on Fuji.
 - `ReportRegistry.sol`: logs report and plan hashes. AaveGuard extends it.
-- `v1/`, `v2/`: sources of the earlier `GuardedVault` versions on Fuji, kept for reference.
+- `v1/`, `v2/`: sources of the retired `GuardedVault` prototypes on Fuji, kept for reference.
 
 Compiled with solc 0.8.30 (optimizer on, 200 runs, EVM version `paris`) and tested in an in-process EVM that forks the real Aave v3 state on Fuji:
 

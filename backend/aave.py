@@ -34,7 +34,6 @@ ASSETS = {"AVAX": "0xB31f66AA3C1e785363F0875A1B74E27b85FD66c7", "sAVAX": "0x2b2C
 AVAX_LIKE = {"WAVAX", "SAVAX"}
 DOLLARS = {"USDC", "USDT", "USDC.E", "USDT.E", "DAI.E", "AUSD", "GHO"}
 RAY, USD = 10 ** 27, 10 ** 8
-TERMS_AGE = 60  # seconds the loan defaults are reused
 DUST = 0.01  # USD
 
 
@@ -155,21 +154,6 @@ async def loan(owner: str, network: NetworkId, transport=None) -> Loan:
         raise AaveError(f"This loan owes {', '.join(other)}. The tests need a dollar stablecoin debt only.")
     return Loan(collateral_avax=round(found["collateral_usd"] / found["avax_usd"], 6), debt_usd=found["debt_usd"],
                 avax_usd=found["avax_usd"], threshold_pct=found["liquidation_threshold_pct"])
-
-
-_terms: tuple[float, dict] = (0.0, {})
-
-
-async def terms(transport=None) -> dict:
-    """Live AVAX price and mainnet liquidation threshold, the starting point of the example loan."""
-    global _terms
-    if not _terms[1] or time.monotonic() - _terms[0] > TERMS_AGE:
-        net = NETWORKS["mainnet"]
-        async with Reader(transport) as chain:
-            feed, config = await chain.read((net.feed, "latestRoundData()"),
-                                            (net.pool, "getConfiguration(address)", ASSETS["AVAX"]))
-        _terms = time.monotonic(), {"avax_usd": words(feed)[1] / USD, "threshold_pct": bits(words(config)[0], 16) / 100}
-    return _terms[1]
 
 
 async def market(transport=None) -> dict:

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { ChevronDown, Wallet } from "lucide-react";
 import {
   aaveLoan,
-  exampleLoan,
+  demoLoan,
   loanHf,
   sourceText,
   valid,
@@ -24,10 +24,12 @@ const show = (v: number, digits = 2) =>
 // Shows the loan under test, and lets the user load their own or type one.
 export default function LoanBar({
   loan,
+  missing,
   locked,
   onLoan,
 }: {
-  loan: Loan;
+  loan?: Loan;
+  missing: boolean;
   locked: boolean;
   onLoan: (loan: Loan) => void;
 }) {
@@ -37,7 +39,6 @@ export default function LoanBar({
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const hf = loanHf(loan);
 
   async function load(work: () => Promise<Loan>) {
     setBusy(true);
@@ -54,9 +55,15 @@ export default function LoanBar({
     }
   }
   function apply() {
-    const next = { ...loan, source: "manual" as const, address: undefined };
-    for (const { key } of fields)
-      if (draft[key] !== undefined) next[key] = Number(draft[key]);
+    const value = (key: (typeof fields)[number]["key"]) =>
+      Number(draft[key] ?? loan?.[key]);
+    const next: Loan = {
+      collateral_avax: value("collateral_avax"),
+      debt_usd: value("debt_usd"),
+      avax_usd: value("avax_usd"),
+      threshold_pct: value("threshold_pct"),
+      source: "manual",
+    };
     if (!valid(next)) {
       setError("Every number must be above 0, and the threshold at most 95%.");
       return;
@@ -76,30 +83,36 @@ export default function LoanBar({
         aria-label="Loan under test"
         onClick={() => setOpen(!open)}
       >
-        <span className="wide">
-          <small>Collateral</small>
-          {show(loan.collateral_avax, 4)} AVAX
-        </span>
-        <span className="wide">
-          <small>Debt</small>
-          {show(loan.debt_usd)} USD
-        </span>
-        <span className="wide">
-          <small>AVAX</small>
-          {show(loan.avax_usd)} USD
-        </span>
-        <span>
-          <small>HF</small>
-          {show(hf, 3)}
-        </span>
-        <em className="label">{sourceText[loan.source]}</em>
+        {loan ? (
+          <>
+            <span className="wide">
+              <small>Collateral</small>
+              {show(loan.collateral_avax, 4)} AVAX
+            </span>
+            <span className="wide">
+              <small>Debt</small>
+              {show(loan.debt_usd)} USD
+            </span>
+            <span className="wide">
+              <small>AVAX</small>
+              {show(loan.avax_usd)} USD
+            </span>
+            <span>
+              <small>HF</small>
+              {show(loanHf(loan), 3)}
+            </span>
+            <em className="label">{sourceText[loan.source]}</em>
+          </>
+        ) : (
+          <span>{missing ? "Choose a loan" : "Reading a live Aave loan…"}</span>
+        )}
         <ChevronDown size={15} />
       </button>
       {open && (
         <section className="ws-card ws-float loan-card" aria-label="Choose the loan">
           <p className="hint">
-            Tests run on this loan. Load yours from Aave v3, read-only, or type
-            the numbers.
+            Tests run on this loan. It opens with our own loan on Aave v3 Fuji,
+            read live. Load yours from Aave, read-only, or type the numbers.
           </p>
           <form
             onSubmit={(e) => {
@@ -147,7 +160,7 @@ export default function LoanBar({
                   step="any"
                   min="0"
                   disabled={off}
-                  value={draft[key] ?? loan[key]}
+                  value={draft[key] ?? loan?.[key] ?? ""}
                   onChange={(e) => setDraft({ ...draft, [key]: e.target.value })}
                 />
               </label>
@@ -158,9 +171,9 @@ export default function LoanBar({
               type="button"
               className="plain"
               disabled={off}
-              onClick={() => load(exampleLoan)}
+              onClick={() => load(demoLoan)}
             >
-              Reset to example
+              Back to our Fuji loan
             </button>
             <button
               type="button"

@@ -42,7 +42,7 @@ The canvas fills the screen; the cards float above it.
 - **Telegram alerts** card shows the connected bot. Only on-chain events are sent.
 - **On-chain protection** card opens an Aave loan on Fuji if you have none, approves the tested plan for it and runs protection.
 
-Try this: run the sample flow on the example loan. AVAX −30% fails just below the 1.05 target. Press **Revise from traces** and the agent looks for a fix within the budget.
+Try this: click the loan bar, type a debt of 1.02 on the live Fuji loan and run the sample flow. On 3 Dec 2026, AVAX −30% failed the 1.05 target. Press **Revise from traces** and the agent looks for a fix within the budget.
 
 ### The agent and the budget gate
 
@@ -80,7 +80,7 @@ Three things are sent, all about the chain: a protection after its receipt was c
 
 You need an EVM wallet extension (Core or MetaMask) and about 1.5 test AVAX from the [Builder Console faucet](https://build.avax.network/console/primary-network/faucet). Test USDC can be borrowed in the app or comes from the [Circle faucet](https://faucet.circle.com).
 
-1. With `registryAddress` set to `null` in `web/public/fuji.json`, press **Deploy contract**. The app compares the on-chain code with the build output. Put the address in `registryAddress`: the guardian and other browsers read it from there. `previousAddress` is the second vault, kept only so its positions can be closed.
+1. With `registryAddress` set to `null` in `web/public/fuji.json`, press **Deploy contract**. The app compares the on-chain code with the build output. Put the address in `registryAddress`: the guardian and other browsers read it from there.
 2. Without an Aave loan, **Supply AVAX** (through Aave's gateway) and **Borrow USDC**. The suggested amount starts at health factor 1.3. The loan is in your own Aave account.
 3. **Test on this loan**, run the flow, then **Approve plan and lock reserve**. The wallet first approves the exact USDC reserve, then `approvePlan` stores the rules and locks the reserve.
 4. **Run protection** executes the approved rule for the current health factor. Anyone may call it, but the caller chooses neither action nor amount. To see it without a market fall, approve a rule whose threshold is above the current health factor.
@@ -139,7 +139,7 @@ Browser / viem          wallet approval
 | `contracts/AaveGuard.sol` | Stores the rules and the reserve for a loan in Aave v3, and repays or supplies for its owner. Extends `ReportRegistry.sol`, which logs the report and plan hashes. |
 | `web/` | Landing page, playground, backtest, on-chain page and run history. Run history lives in the browser's local storage. |
 
-The example loan: 100 AVAX, health factor 1.25 under the 73% mainnet threshold. The API default is 15 USD per AVAX and 876 USD of debt. The playground uses the live price. Target health factor 1.05.
+The playground opens with `demoLoan` in `web/lib/loan.ts`, our own loan on Aave v3 Fuji, read live. The sample flow and budget are resized to it. The sample plan on the home and backtest pages uses an example loan: 100 AVAX at 15 USD, 876 USD of debt, health factor 1.25 under the 73% mainnet threshold. Target health factor 1.05.
 
 The visual flow, block validation and execution-trace ideas build on [FlowForge](https://github.com/try-flowforge).
 

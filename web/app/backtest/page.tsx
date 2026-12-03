@@ -9,6 +9,7 @@ import CrashReplay from "../../components/CrashReplay";
 import ScoreGrid from "../../components/ScoreGrid";
 import {
   leaveGoal,
+  priceNote,
   runBacktest,
   sampleBudget,
   samplePlan,
@@ -115,12 +116,13 @@ export default function BacktestPage() {
       <SiteNav />
       <main className="site">
         <section className="page-title">
-          <div className="eyebrow">BACKTEST</div>
+          <div className="eyebrow">BACKTEST*</div>
           <h1>Would your plan have survived?</h1>
           <p>
             One loan, replayed hour by hour over real AVAX prices. The plan
             spends one fixed reserve, like the contract on Fuji.
           </p>
+          <p className="fine">{priceNote}</p>
         </section>
         <div className="segments" role="group" aria-label="Plan to test">
           <button

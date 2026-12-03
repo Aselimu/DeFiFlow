@@ -27,8 +27,6 @@ import {
   approveArgs,
   approvedFlow,
   gateway,
-  hasOldPosition,
-  oldVaultAbi,
   planFor,
   pool,
   readAccount,
@@ -68,7 +66,6 @@ export default function Vault({
   const [config, setConfig] = useState<Config>();
   const [owner, setOwner] = useState<Address>();
   const [data, setData] = useState<Account>();
-  const [old, setOld] = useState(false);
   const [busy, setBusy] = useState("");
   const [note, setNote] = useState<{ text: string; rejected?: boolean }>();
   const [tx, setTx] = useState<Hex>();
@@ -127,16 +124,7 @@ export default function Vault({
     run("Connecting…", async () => {
       const { account } = await wallet();
       setOwner(account);
-      if (config!.previous)
-        setOld(await hasOldPosition(config!.previous, account));
       await refresh(config!, account);
-    });
-
-  const closeOld = () =>
-    run("Closing…", async () => {
-      await send(config!.previous!, oldVaultAbi, "close", [], undefined, setTx);
-      setOld(false);
-      return "Old position closed. The test AVAX is back in your wallet.";
     });
 
   const deploy = () =>
@@ -277,7 +265,7 @@ export default function Vault({
           <ShieldCheck size={15} />
           On-chain protection
         </span>
-        <em className="label">FUJI TESTNET</em>
+        <em className="label">FUJI TESTNET*</em>
       </header>
       {!config ? null : !config.address ? (
         <>
@@ -290,11 +278,6 @@ export default function Vault({
             <Wallet size={15} />
             {busy || "Deploy contract"}
           </button>
-          {!owner && config.previous && (
-            <button className="plain" disabled={off} onClick={connect}>
-              Connect wallet to check the old vault
-            </button>
-          )}
         </>
       ) : !owner ? (
         <>
@@ -470,11 +453,9 @@ export default function Vault({
           )}
         </>
       )}
-      {old && (
-        <button className="plain" disabled={off} onClick={closeOld}>
-          Close my position in the old vault
-        </button>
-      )}
+      <p className="footnote">
+        * Real Aave v3 and real transactions, with test AVAX and test USDC.
+      </p>
       {note && (
         <p role="status" className="vault-note">
           {note.rejected && <b className="label">REJECTED BY CONTRACT </b>}

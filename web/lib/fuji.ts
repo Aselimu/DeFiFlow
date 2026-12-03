@@ -25,7 +25,6 @@ export const reader = createPublicClient({ chain, transport: http() });
 const cacheKey = "defiflow:43113:guard:v3";
 export type Config = {
   address: Address | null;
-  previous?: Address;
   abi: Abi;
 };
 export type Pending = {
@@ -75,11 +74,7 @@ export async function loadConfig(): Promise<Config> {
   const address = config.registryAddress ?? localStorage.getItem(cacheKey);
   if (address !== null && !isAddress(address))
     throw Error("Check the Fuji contract address.");
-  // The earlier vault held its own test loan. It is kept only so its owner can leave it.
-  const previous = isAddress(config.previousAddress ?? "")
-    ? getAddress(config.previousAddress)
-    : undefined;
-  return { abi, address: address && getAddress(address), previous };
+  return { abi, address: address && getAddress(address) };
 }
 
 export async function wallet() {

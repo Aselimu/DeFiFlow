@@ -18,7 +18,7 @@ export const sourceText: Record<Loan["source"], string> = {
   fuji: "AAVE FUJI",
   mainnet: "AAVE MAINNET",
 };
-// The same numbers as EXAMPLE in backend/simulator.py. Used until the live price arrives.
+// The same numbers as EXAMPLE in backend/simulator.py. Only the sample plan on the home and backtest pages uses it.
 export const fallback: Loan = {
   collateral_avax: 100,
   debt_usd: 876,
@@ -26,6 +26,10 @@ export const fallback: Loan = {
   threshold_pct: 73,
   source: "example",
 };
+// The loan size the playground's sample flow and budget were written for. They are resized from it.
+export const sampleBase: Loan = { ...fallback, debt_usd: 352, avax_usd: 6 };
+// Our own open loan on Aave v3 Fuji. The playground opens with it, read live.
+const demoAddress = "0x969391669d849d6ec631f8f4c4263fd0f7187270";
 export const terms = (l: Loan): Terms => ({
   collateral_avax: l.collateral_avax,
   debt_usd: l.debt_usd,
@@ -53,22 +57,6 @@ async function read(path: string) {
   return data;
 }
 
-// 100 AVAX at the live price, with the debt set for health factor 1.25 under Aave's live threshold.
-export async function exampleLoan(): Promise<Loan> {
-  const market: { avax_usd: number; threshold_pct: number } =
-    await read("market");
-  const price = Math.round(market.avax_usd * 100) / 100;
-  return {
-    collateral_avax: 100,
-    avax_usd: price,
-    threshold_pct: market.threshold_pct,
-    debt_usd:
-      Math.round(((100 * price * market.threshold_pct) / 100 / 1.25) * 100) /
-      100,
-    source: "example",
-  };
-}
-
 export async function aaveLoan(
   network: Network,
   address: string,
@@ -79,6 +67,8 @@ export async function aaveLoan(
     address: address.trim().toLowerCase(),
   };
 }
+
+export const demoLoan = () => aaveLoan("fuji", demoAddress);
 
 // Keeps a plan in proportion when the loan under it changes size.
 function scaled(value: number, factor: number, places: number) {

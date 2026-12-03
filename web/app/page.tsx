@@ -15,6 +15,7 @@ import CrashReplay from "../components/CrashReplay";
 import Roadmap from "../components/Roadmap";
 import ScoreGrid from "../components/ScoreGrid";
 import {
+  priceNote,
   leaveGoal,
   runBacktest,
   sampleBudget,
@@ -97,7 +98,7 @@ export default function Home() {
             <>
               <div className="stage-head">
                 <div>
-                  <div className="eyebrow">REAL PRICES, EXAMPLE LOAN</div>
+                  <div className="eyebrow">REAL PRICES, EXAMPLE LOAN*</div>
                   <h2>{replay.label}</h2>
                   <p>
                     AVAX fell {Math.abs(Math.round(replay.drop_pct))}% from $
@@ -112,6 +113,7 @@ export default function Home() {
                 </Link>
               </div>
               <CrashReplay data={replay} />
+              <p className="fine">{priceNote}</p>
             </>
           ) : (
             <p role="status">
@@ -183,13 +185,16 @@ export default function Home() {
 
         <section className="panel proof reveal">
           <div>
-            <div className="eyebrow">EXECUTED ON AVALANCHE FUJI</div>
+            <div className="eyebrow">EXECUTED ON AVALANCHE FUJI*</div>
             <div className="proof-hf">1.31 → 1.78</div>
             <p>
               The health factor of a loan on Aave v3 Fuji after two
               protections. The owner triggered the first, the guardian sent the
               second by itself. The threshold was set high, so no price fall was
               needed.
+            </p>
+            <p className="fine">
+              * Testnet: real Aave v3 and transactions, test AVAX and USDC.
             </p>
           </div>
           <Link href="/onchain" className="button">

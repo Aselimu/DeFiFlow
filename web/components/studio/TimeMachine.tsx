@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Rewind } from "lucide-react";
 import CrashReplay from "../CrashReplay";
-import { runBacktest, type Backtest } from "../../lib/backtest";
+import { priceNote, runBacktest, type Backtest } from "../../lib/backtest";
 import type { Loan } from "../../lib/loan";
 import type { Budget, Graph } from "../../lib/playground";
 
@@ -53,7 +53,7 @@ export default function TimeMachine({
       <header className="card-head">
         <span>
           <Rewind size={15} />
-          Time machine
+          Time machine*
         </span>
         {fresh && (
           <button
@@ -114,6 +114,7 @@ export default function TimeMachine({
           </button>
         </>
       )}
+      <p className="footnote">{priceNote}</p>
       {error && (
         <p className="error" role="alert">
           {error}

@@ -7,7 +7,9 @@
 - **An AI agent that cannot overspend.** It builds and tests the plan, and the contract holds the limit.
 - **Tested on real crashes.** Hour by hour, over five AVAX crises and the last 7, 30 and 90 days.
 - **Works on real Aave v3 loans.** Any AVAX loan on Aave can be tested by address. On Fuji the contract repays USDC or adds AVAX to your own loan, and never holds it.
-- **A guardian that acts for you.** On Fuji a guardian agent raised a health factor from 1.051 to 1.120 without a human signature, in our earlier vault ([transaction](https://testnet.snowtrace.io/tx/0x7bf05191ba13f4f022a81c0f6177ec8841822f1b9e3ede855d1be9d550b6a8b9)).
+- **A guardian that acts for you.** On Fuji* a guardian agent raised the health factor of a real Aave v3 loan from 1.51 to 1.78 without a human signature ([transaction](https://testnet.snowtrace.io/tx/0xe39b54cb2b1524ad2ebec9b04f17d30cfc322147bea2e462bae1dc11844dd420)).
+
+<sub>* Fuji is Avalanche's test network: real Aave v3 and real transactions, with test AVAX and test USDC.</sub>
 
 ---
 
@@ -22,11 +24,11 @@
 | **Live demo** | TODO: URL of the deployed frontend |
 | **Demo video** | TODO: 2.5 minutes at most |
 | **Pitch deck** | N/A |
-| **Network** | Avalanche Fuji (43113) |
+| **Network** | Avalanche Fuji (43113), test AVAX and test USDC |
 | **L1 bonus claimed** | No |
 | **Tech stack** | Solidity, Aave v3, Chainlink, Next.js, React Flow, viem, FastAPI, Claude, Telegram Bot API |
 | **Team** | Solo builder, TODO: name, see [Team](#14-team) |
-| **Status** | The app tests real Aave v3 loans. `AaveGuard`, which protects a loan on Aave v3 Fuji, is deployed there and has run two protections, one triggered by the owner and one by the guardian. The earlier vault ran on Fuji with a test loan, see [section 13](#13-what-works-what-does-not). |
+| **Status** | The app tests real Aave v3 loans. `AaveGuard`, which protects a loan on Aave v3 Fuji, is deployed there and has run two protections, one triggered by the owner and one by the guardian. |
 
 ## 2. Event partner technologies
 
@@ -40,13 +42,13 @@
 
 - **The risk model.** The backtest uses Aave v3's AVAX settings on Avalanche (liquidation threshold 73%, penalty 9%), read from the mainnet pool, and AVAX's own crash history.
 - **The live data.** Tests and the agent read real Aave v3 loans, Aave rates and the Chainlink AVAX price from Avalanche.
-- **The cost of acting early.** Protection works best in small, frequent steps, which needs low fees. A [protection transaction](https://testnet.snowtrace.io/tx/0x58d6a9fdcf4d1153a6516e826549f2adae7ddfd56f996df737347a2906ed0f66) of our first vault on Fuji cost about 0.0000000000084 test AVAX. Mainnet fees differ.
+- **The cost of acting early.** Protection works best in small, frequent steps, which needs low fees. The two protection transactions of `AaveGuard` on Fuji cost about 0.00000000006 ([owner](https://testnet.snowtrace.io/tx/0x583e41f634f3d08956033510f19aac608aa253832ed83f880a0cbf0a2f097053)) and 0.00003 test AVAX ([guardian](https://testnet.snowtrace.io/tx/0xe39b54cb2b1524ad2ebec9b04f17d30cfc322147bea2e462bae1dc11844dd420)). Mainnet fees differ.
 
 | Partner | Product | What it does in your project | How central is it? |
 |---|---|---|---|
 | Avalanche | C-Chain (Fuji) | Runs `AaveGuard`: rules and reserve for a loan in Aave v3 | Core |
 | Aave v3 on Avalanche | Pool on Fuji (`0x8B9b2AF4afB389b4a70A474dfD4AdCD4a302bb40`) | Holds the protected loan. `AaveGuard` reads its health factor and calls `repay` and `supply` for the owner | Core |
-| Chainlink on Avalanche | AVAX/USD data feed on Fuji (`0x5498BB86BC934c8D34FDA08E81D444153d0D06aD`) | The price source Aave uses for AVAX on Fuji, so every health factor depends on it. The guardian page shows it. The earlier vault read it directly | Core, through Aave |
+| Chainlink on Avalanche | AVAX/USD data feed on Fuji (`0x5498BB86BC934c8D34FDA08E81D444153d0D06aD`) | The price source Aave uses for AVAX on Fuji, so every health factor depends on it. The guardian page shows it. | Core, through Aave |
 | Aave v3 and Chainlink on Avalanche mainnet | Public contract reads | Loads a loan by address for the stress test and backtest, the live AVAX price and Aave's current terms. Read-only: no signature or transaction | Supporting |
 | Avalanche | Core wallet | Signs deployment, the Aave loan, plan approval, protection and withdrawal | Supporting (any EVM wallet extension should work) |
 | Avalanche | Builder Console faucet | Test AVAX | Minor |
@@ -62,10 +64,10 @@ The Avalanche MCP server in `.mcp.json` was used to search the documentation on 
 | Network | Contract / purpose | Address | Explorer link | Verified source |
 |---|---|---|---|---|
 | Avalanche Fuji | **`AaveGuard`, current version**: protects a loan that stays in Aave v3. Holds only the approved rules and the reserve | `0x045B32dC7F6d3cbF86b484d02d6d3bDaD0647538` | [Contract](https://testnet.snowtrace.io/address/0x045B32dC7F6d3cbF86b484d02d6d3bDaD0647538), [deployment, 3 Dec 2026 14:17 Istanbul](https://testnet.snowtrace.io/tx/0x6a3380588e250b63179e1dfee85f47b6f132c248938d6e6eaf9e3d4a1d2e0288) | No |
-| Avalanche Fuji | `GuardedVault`, second version, source in `contracts/v2/` (extends `ReportRegistry`): collateral, tUSD loan, Chainlink price, rules, reserve | `0x8c54671D015be946aeBB7c166D1d37F818d4789f` | [Contract](https://testnet.snowtrace.io/address/0x8c54671D015be946aeBB7c166D1d37F818d4789f), [deployment, 2 Dec 2026 21:56 Istanbul](https://testnet.snowtrace.io/tx/0x28fa1ab4a7593011d60461babf243978de8663d9fcd1db3a844b8fac0223c6a9) | No |
-| Avalanche Fuji | `GuardedVault`, first version with a hand-set price (`contracts/v1/`) | `0xaA28fDB17C79691B107d2493CF6dB87d31D32bfA` | [Contract](https://testnet.snowtrace.io/address/0xaA28fDB17C79691B107d2493CF6dB87d31D32bfA), [deployment, 2 Dec 2026 19:45 Istanbul](https://testnet.snowtrace.io/tx/0xa40d3af6d45b7db7401c7193b3f9421356d38590780f4f1803e88e2046e565b1) | No |
 
-The code of `AaveGuard` on Fuji was compared with our build and matched. So was the second version of `GuardedVault`.
+The code of `AaveGuard` on Fuji was compared with our build and matched.
+
+**Retired, no longer part of the product:** two `GuardedVault` prototypes from 2 Dec 2026, with a test-token loan and price drills set by the owner: [`0xaA28fDB17C79691B107d2493CF6dB87d31D32bfA`](https://testnet.snowtrace.io/address/0xaA28fDB17C79691B107d2493CF6dB87d31D32bfA) ([deployment](https://testnet.snowtrace.io/tx/0xa40d3af6d45b7db7401c7193b3f9421356d38590780f4f1803e88e2046e565b1)) and [`0x8c54671D015be946aeBB7c166D1d37F818d4789f`](https://testnet.snowtrace.io/address/0x8c54671D015be946aeBB7c166D1d37F818d4789f) ([deployment](https://testnet.snowtrace.io/tx/0x28fa1ab4a7593011d60461babf243978de8663d9fcd1db3a844b8fac0223c6a9)). Sources are in `contracts/v1/` and `contracts/v2/`.
 
 ### 3.2 Transactions the demo shows
 
@@ -78,26 +80,6 @@ The code of `AaveGuard` on Fuji was compared with our build and matched. So was 
 | Owner approves the plan: below health factor 1.7, repay 0.13 USDC. 0.30 USDC is locked as the reserve | Avalanche Fuji | [0xaa30…d9ab](https://testnet.snowtrace.io/tx/0xaa306b9a2c0a1e93dc5bb6f4038947e7fae2da2fed26c36ffadbb8ec2c63d9ab) |
 | Owner triggers protection: 0.13 USDC of the Aave debt repaid from the reserve, health factor 1.3093 → 1.5096 | Avalanche Fuji | [0x583e…7053](https://testnet.snowtrace.io/tx/0x583e41f634f3d08956033510f19aac608aa253832ed83f880a0cbf0a2f097053) |
 | The guardian agent triggers the next protection from its own wallet, without a human signature: 0.13 USDC repaid, health factor 1.5096 → 1.7821 | Avalanche Fuji | [0xe39b…d420](https://testnet.snowtrace.io/tx/0xe39b54cb2b1524ad2ebec9b04f17d30cfc322147bea2e462bae1dc11844dd420) |
-
-The transactions below belong to the earlier vaults, which held their own test loan.
-
-Second vault, 2 Dec 2026 22:04 to 22:16 Istanbul. The price falls only through the owner's drill setting; Chainlink itself stood at about 6.47 USD.
-
-| What happens | Network | Explorer link |
-|---|---|---|
-| Owner sends 0.1 test AVAX, borrows 0.388 tUSD at the Chainlink price and approves the plan. 0.104 tUSD of it is locked as the reserve | Avalanche Fuji | [0xaf3b…d952](https://testnet.snowtrace.io/tx/0xaf3bebcdcadda21a9a66786fb2ff3a1c3baa9007ea8418ed549f08f715aed952) |
-| Owner starts a 30% price drill on their own position, health factor 0.875 | Avalanche Fuji | [0x33d8…cc96](https://testnet.snowtrace.io/tx/0x33d8b77cabe06aa10960432348a0bb6673fff95f7ab0cccd323174efe7c2cc96) |
-| Owner triggers protection: 0.0647 tUSD repaid from the reserve, health factor 0.875 → 1.05 | Avalanche Fuji | [0x6b3f…a26d](https://testnet.snowtrace.io/tx/0x6b3f61cf38f95df3427e8f7d216ceea618a9f66cee1279634fa1651de369a26d) |
-| The guardian agent triggers the second rule from its own wallet, without a human signature: 0.0199 tUSD repaid, health factor 1.051 → 1.120 | Avalanche Fuji | [0x7bf0…a8b9](https://testnet.snowtrace.io/tx/0x7bf05191ba13f4f022a81c0f6177ec8841822f1b9e3ede855d1be9d550b6a8b9) |
-
-First version, same evening:
-
-| What happens | Network | Explorer link |
-|---|---|---|
-| Owner sends 0.12 test AVAX (0.1 collateral, 0.02 reserve), borrows 0.9 tUSD and approves the plan | Avalanche Fuji | [0xd6f0…6087](https://testnet.snowtrace.io/tx/0xd6f021af5f4cec0d200aa7c8d8c955114ba8812575dea260e088f8b8be6c6087) |
-| Owner lowers the test price of their own position by 30% | Avalanche Fuji | [0x8449…d00e](https://testnet.snowtrace.io/tx/0x8449ca415456222548dd083c9eb0887894025cf7a7c85cb1300ab2117632d00e) |
-| Protection adds 0.02 AVAX from the reserve, health factor 0.875 → 1.05 | Avalanche Fuji | [0x58d6…0f66](https://testnet.snowtrace.io/tx/0x58d6a9fdcf4d1153a6516e826549f2adae7ddfd56f996df737347a2906ed0f66) |
-| Owner closes the position, 0.12 test AVAX returns | Avalanche Fuji | [0x9be0…a4a9](https://testnet.snowtrace.io/tx/0x9be09da00294e78062b225abeb9ef3b6077649b50fa20cde673d14f0d5fea4a9) |
 
 ### 3.3 Own Avalanche L1
 
@@ -167,7 +149,7 @@ TODO: screenshots of the key screens in `docs/assets/`.
 
 **How to try it:** you need Core or another EVM wallet extension with about 1.5 test AVAX from the [faucet](https://build.avax.network/console/primary-network/faucet).
 
-1. Open the playground and press **Run flow** - on the example loan, 2 of 3 scenarios pass and AVAX −30% fails.
+1. Open the playground and press **Run flow** - it opens with our live loan on Aave v3 Fuji. At its health factor of 1.79 on 3 Dec 2026, all 3 scenarios pass. Click the loan at the top, type a debt of 1.02 and run again: AVAX −30% fails. The live price moves these results.
 2. Press **Revise from traces**, then **Apply revision**. The agent looks for a plan that passes within the budget.
 3. Click the loan at the top and load any Aave v3 address, or type your own numbers.
 4. In **On-chain protection**, connect a Fuji wallet. Without a loan, supply test AVAX to Aave and borrow test USDC there.
@@ -290,7 +272,7 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 ```text
 .
 ├── backend/         FastAPI: tests, agent, budget gate, on-chain rules, guardian, Telegram
-├── contracts/       AaveGuard.sol, ReportRegistry.sol, v1/ and v2/ (sources of the earlier vaults)
+├── contracts/       AaveGuard.sol, ReportRegistry.sol, v1/ and v2/ (sources of the retired prototypes)
 ├── tests/           Python tests
 ├── web/             Next.js app, contract build and contract tests
 ├── server.py        Vercel entry point of the API
@@ -304,7 +286,7 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 
 | Feature | Status | Notes |
 |---|---|---|
-| Stress test and backtest on a real Aave v3 loan | ✅ Working | Loaded by address from mainnet or Fuji, read-only. Needs AVAX or sAVAX collateral and a dollar stablecoin debt. The public RPC can refuse requests when busy, and the app then says so |
+| Stress test and backtest* on a real Aave v3 loan | ✅ Working | Loaded by address from mainnet or Fuji, read-only. Needs AVAX or sAVAX collateral and a dollar stablecoin debt. The public RPC can refuse requests when busy, and the app then says so |
 | `AaveGuard`: approve, protect, withdraw on a real Aave v3 loan | 🟡 Partial | Approve and protect ran on Fuji, see section 3.2. Withdraw and the add-collateral rule are tested on a local fork with the real Aave code |
 | Supply AVAX and borrow USDC on Aave Fuji in the app | ✅ Working | Transactions in section 3.2 |
 | Contract rejects unapproved or over-budget protection | ✅ Working | Local fork tests |
@@ -314,12 +296,14 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 | Claude agent | ✅ Working | Builds, revises and answers through the live Claude API, see section 10. Limited per visitor and per day |
 | Backtest on real prices | ✅ Working | Hourly AVAX/USDT: five crises, and the last 7, 30 and 90 days up to the download date, scored separately. Prices are scaled so each window opens at the loan's AVAX price |
 | Automatic triggering (guardian) | ✅ Working | Sent a protection on Fuji for a real Aave loan, section 3.2. Its own process checks every 6 seconds. On Vercel it checks while a page is open or a timer calls it; that mode is tested against a scripted chain and store |
-| Earlier vaults on Fuji | ✅ Working | Transactions in section 3.2. They held their own loan in tUSD, a worthless test token, and the price falls were a drill. The app now only offers to close a position in the second one |
-| Example loan | 🧪 Mocked | Shown as EXAMPLE LOAN until the user loads or types a loan: 100 AVAX with a debt for health factor 1.25. The home page uses 15 USD, the playground the live price |
+| Live loan in the playground | ✅ Working | Opens with our own loan on Aave v3 Fuji, read from the chain. If it cannot be read, the app says so and asks for a loan instead of showing made-up numbers |
+| Sample plan on the home and backtest pages | 🧪 Mocked | Uses an example loan, labelled EXAMPLE LOAN: 100 AVAX at 15 USD with 876 USD of debt, health factor 1.25. The prices it is replayed on are real* |
 | Protection on mainnet | ❌ Not started | Needs a security review first |
 | Trading or swaps | ❌ Not started | Plans only repay debt or add collateral |
 | Wishlist for the full version | ✅ Working | Home page. Stores an email and the wanted features on the server, in Redis when hosted. No endpoint reads it back |
 | Public live demo | ❌ Not started | Runs locally |
+
+\* The stress test is a what-if calculation on the chosen loan, not a forecast. The backtest uses real hourly AVAX/USDT prices. Interest, gas, slippage and partial liquidation are not included.
 
 **Backtest limits:** prices come from one exchange. The replay uses the loan's current liquidation threshold (73% for AVAX on mainnet, 86% on Fuji) and Aave's 9% mainnet penalty, read on 2 December 2026, also for earlier years. A liquidated loan is closed in full at health factor 1, which [Aave allows](https://aave.com/help/borrowing/liquidations) for loans under 2,000 USD. Partial liquidation of larger loans, interest, gas and slippage are not modelled, and the flow acts on hourly closes. Avoiding liquidation does not always leave the owner richer: in the FTX window the sample plan avoids a 79 USD penalty and still ends 86 USD behind, because AVAX stayed low. The numbers here are for the example loan (100 AVAX at 15 USD, 876 USD debt). The sample plan (240 USD and 30 AVAX) survives 2 of 5 crises against 0 of 5 without a plan, and 3 of 3 recent periods against 2 of 3 without one. Its settings were chosen by searching the five crises and the last 90 days, so this is a hindsight result. The recent periods overlap and end at the download date, 2 December 2026. May 2021, Terra/LUNA and 10 October 2025 still end in liquidation. Agent results differ between runs: with a 120 USD and 20 AVAX budget it found plans that survive 1 to 3 of the earlier six windows (five crises and the last 90 days).
 

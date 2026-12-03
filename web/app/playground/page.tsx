@@ -12,6 +12,7 @@ import {
   useEdgesState,
   useNodesState,
   useReactFlow,
+  type Edge,
   type NodeProps,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
@@ -33,9 +34,9 @@ import Vault from "../../components/studio/Vault";
 import { takeGoal } from "../../lib/backtest";
 import {
   aaveLoan,
-  exampleLoan,
-  fallback,
+  demoLoan,
   rescale,
+  sampleBase,
   terms,
   valid,
   type Loan,
@@ -126,7 +127,7 @@ function Editor() {
   );
   const [selected, select] = useState("");
   const [budget, setBudget] = useState<Budget>(startBudget);
-  const [loan, setLoan] = useState<Loan>(fallback);
+  const [loan, setLoan] = useState<Loan>(sampleBase);
   const [mode, setMode] = useState<"off" | "llm" | "">("");
   const [telegram, setTelegram] = useState<{ ready: boolean; bot?: string }>({
     ready: false,
@@ -135,6 +136,7 @@ function Editor() {
   const [wallet, setWallet] = useState(false);
   const [ready, setReady] = useState(false);
   const [loanReady, setLoanReady] = useState(false);
+  const [loanMissing, setLoanMissing] = useState(false);
   const [run, setRun] = useState<Run>();
   const [previous, setPrevious] = useState<Run>();
   const [scenario, setScenario] = useState(0);
@@ -154,7 +156,9 @@ function Editor() {
       });
     }, 60);
   const active = nodes.find((n) => n.id === selected);
-  const locked = !!busy || wallet;
+  const held = !!busy || wallet || (!loanReady && !loanMissing);
+  // Nothing is tested or changed before there is a loan to test it on.
+  const locked = held || !loanReady;
   const graph: Graph = {
     nodes: nodes.map((n) => n.data),
     edges: edges.map((e) => ({
@@ -189,16 +193,8 @@ function Editor() {
         setTelegram({ ready: !!v.telegram, bot: v.bot ?? undefined }),
       )
       .catch(() => {});
-    // Refreshes an example or an Aave loan. Typed numbers stay as they are.
-    const live = (l?: Loan) =>
-      (l?.address && (l.source === "fuji" || l.source === "mainnet")
-        ? aaveLoan(l.source, l.address)
-        : exampleLoan()
-      )
-        .then(setLoan)
-        .catch(() => {})
-        .finally(() => setLoanReady(true));
     let kept: Loan | undefined;
+    let canvas = { graph: template, budget: startBudget, loan: sampleBase };
     try {
       const saved = JSON.parse(localStorage.getItem(key) ?? "null");
       if (
@@ -218,20 +214,59 @@ function Editor() {
         )
           setBudget(saved.budget);
         if (saved.loan && valid(saved.loan)) {
-          kept = saved.loan;
           setLoan(saved.loan);
+          if (saved.loan.source !== "example") kept = saved.loan;
+          canvas = {
+            graph: {
+              nodes: saved.nodes.map((n: CanvasNode) => n.data),
+              edges: saved.edges.map((e: Edge) => ({
+                source: e.source,
+                port: e.sourceHandle ?? "next",
+                target: e.target,
+              })),
+            },
+            budget: saved.budget ?? startBudget,
+            loan: saved.loan,
+          };
         }
       }
     } catch {}
-    if (kept?.source === "manual") setLoanReady(true);
-    else void live(kept);
+    // Typed numbers stay as they are. A kept Aave loan is refreshed, and still shown when the read fails.
+    if (kept) {
+      const { source, address } = kept;
+      if (address && (source === "fuji" || source === "mainnet"))
+        aaveLoan(source, address)
+          .then(setLoan)
+          .catch(() => {})
+          .finally(() => setLoanReady(true));
+      else setLoanReady(true);
+    } else
+      demoLoan()
+        .then((l) => {
+          const sized = rescale(canvas.graph, canvas.budget, canvas.loan, l);
+          const values = new Map(sized.graph.nodes.map((n) => [n.id, n]));
+          setNodes((ns) =>
+            ns.map((n) => ({ ...n, data: values.get(n.id) ?? n.data })),
+          );
+          setBudget(sized.budget);
+          setLoan(l);
+          setLoanReady(true);
+        })
+        .catch((e) => {
+          setLoanMissing(true);
+          say({
+            from: "agent",
+            tone: "error",
+            text: `Our live Fuji loan could not be read: ${e.message} Load an Aave address or type a loan at the top.`,
+          });
+        });
     fit();
     setReady(true);
     // Restore once on mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    if (ready) {
+    if (ready && loanReady) {
       try {
         localStorage.setItem(
           key,
@@ -239,7 +274,7 @@ function Editor() {
         );
       } catch {}
     }
-  }, [ready, nodes, edges, budget, loan]);
+  }, [ready, loanReady, nodes, edges, budget, loan]);
   useEffect(() => {
     if (last.current !== signature) {
       last.current = signature;
@@ -297,6 +332,7 @@ function Editor() {
     setRun(undefined);
     setPrevious(undefined);
     setLoan(next);
+    setLoanReady(true);
     const near = (a: number, b: number) => a / b < 2 && b / a < 2;
     if (
       near(next.debt_usd, loan.debt_usd) &&
@@ -558,7 +594,7 @@ function Editor() {
               const sized = rescale(
                 template,
                 startBudget,
-                { ...fallback, debt_usd: 352, collateral_avax: 100 },
+                sampleBase,
                 loan,
               );
               replace(sized.graph);
@@ -578,7 +614,12 @@ function Editor() {
             <History size={16} />
           </Link>
         </header>
-        <LoanBar loan={loan} locked={locked} onLoan={changeLoan} />
+        <LoanBar
+          loan={loanReady ? loan : undefined}
+          missing={loanMissing}
+          locked={held}
+          onLoan={changeLoan}
+        />
       </div>
 
       <nav className="ws-dock ws-float" aria-label="Add block">
@@ -604,7 +645,7 @@ function Editor() {
           <header className="card-head">
             <span>
               <FlaskConical size={15} />
-              Stress test
+              Stress test*
             </span>
             {run && (
               <button
@@ -705,6 +746,7 @@ function Editor() {
               taken lights up on the canvas.
             </p>
           )}
+          <p className="footnote">* A what-if on this loan, not a forecast.</p>
         </section>
 
         <TimeMachine
@@ -770,7 +812,7 @@ function Editor() {
           loan={loan}
           tested={!!shown}
           telegram={telegram.ready}
-          locked={locked}
+          locked={held}
           onBusy={setWallet}
           onLoan={changeLoan}
         />

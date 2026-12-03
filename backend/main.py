@@ -52,14 +52,6 @@ def run_graph(request: RunRequest):
             "plan_hash": digest(request.graph.model_dump())}
 
 
-@app.get("/loan/market")
-async def loan_market():
-    try:
-        return await aave.terms()
-    except aave.AaveError as error:
-        raise HTTPException(503, str(error)) from None
-
-
 @app.get("/loan/{network}/{owner}")
 async def loan(network: aave.NetworkId, owner: str = Path(pattern=r"^0x[a-fA-F0-9]{40}$")):
     try:

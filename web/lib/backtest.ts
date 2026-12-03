@@ -62,6 +62,8 @@ export type Backtest = {
   replay: Replay | null;
 };
 
+export const priceNote =
+  "* Real hourly AVAX prices. Interest, gas, slippage and partial liquidation are not included.";
 export const runBacktest = (
   graph: Graph,
   budget: Budget,

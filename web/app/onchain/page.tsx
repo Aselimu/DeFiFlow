@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
-  ArrowDownRight,
   Bot,
   CircleCheck,
   CircleX,
@@ -19,8 +18,6 @@ import GuardianPanel from "../../components/GuardianPanel";
 import Glossary from "../../components/Glossary";
 import { explorerAddress, explorerTx, loadConfig, reader } from "../../lib/fuji";
 
-// The earlier vault: its own test-token loan and a price drill. Kept as history.
-const vault: Address = "0x8c54671D015be946aeBB7c166D1d37F818d4789f";
 type Entry = { Icon: typeof LockKeyhole; title: string; text: string; hash: Hex };
 // AaveGuard transactions on a real Aave v3 loan, 3 December 2026.
 const guardSteps: Entry[] = [
@@ -61,39 +58,6 @@ const guardSteps: Entry[] = [
     hash: "0xe39b54cb2b1524ad2ebec9b04f17d30cfc322147bea2e462bae1dc11844dd420",
   },
 ];
-const firstVault: Address = "0xaA28fDB17C79691B107d2493CF6dB87d31D32bfA";
-const steps: Entry[] = [
-  {
-    Icon: FileCode,
-    title: "Vault deployed",
-    text: "GuardedVault has no admin, upgrade or pause function.",
-    hash: "0x28fa1ab4a7593011d60461babf243978de8663d9fcd1db3a844b8fac0223c6a9",
-  },
-  {
-    Icon: LockKeyhole,
-    title: "Plan approved and reserve locked",
-    text: "0.1 test AVAX of collateral and a 0.388 tUSD loan at the Chainlink price. 0.104 tUSD of it is the reserve.",
-    hash: "0xaf3bebcdcadda21a9a66786fb2ff3a1c3baa9007ea8418ed549f08f715aed952",
-  },
-  {
-    Icon: ArrowDownRight,
-    title: "30% price drill started",
-    text: "The owner lowers the Chainlink price for their own position only. Health factor 0.875.",
-    hash: "0x33d8b77cabe06aa10960432348a0bb6673fff95f7ab0cccd323174efe7c2cc96",
-  },
-  {
-    Icon: ShieldCheck,
-    title: "Protection, triggered by the owner",
-    text: "The contract chose the rule and repaid 0.0647 tUSD. Health factor 0.875 to 1.05.",
-    hash: "0x6b3f61cf38f95df3427e8f7d216ceea618a9f66cee1279634fa1651de369a26d",
-  },
-  {
-    Icon: Bot,
-    title: "Protection, triggered by the guardian",
-    text: "The agent sent this from its own wallet. The second rule repaid 0.0199 tUSD. Health factor 1.051 to 1.120.",
-    hash: "0x7bf05191ba13f4f022a81c0f6177ec8841822f1b9e3ede855d1be9d550b6a8b9",
-  },
-];
 type State = { ok: boolean; text: string };
 
 export default function OnChain() {
@@ -114,14 +78,13 @@ export default function OnChain() {
           }),
         )
         .catch(() => put(key, failed()));
-    void check("vault", vault);
     loadConfig()
       .then((c) => {
         setGuard(c.address);
         if (c.address) void check("guard", c.address);
       })
       .catch(() => setGuard(null));
-    for (const { hash } of [...guardSteps, ...steps])
+    for (const { hash } of guardSteps)
       reader
         .getTransactionReceipt({ hash })
         .then((r) =>
@@ -173,7 +136,7 @@ export default function OnChain() {
       <SiteNav />
       <main className="site">
         <section className="page-title">
-          <div className="eyebrow">AVALANCHE FUJI</div>
+          <div className="eyebrow">AVALANCHE FUJI*</div>
           <h1>The budget is enforced by a contract.</h1>
           <p>
             The loan stays in the owner’s Aave account. The contract runs only
@@ -207,29 +170,10 @@ export default function OnChain() {
             function.
           </p>
           {list(guardSteps)}
-        </section>
-        <section className="panel">
-          <div className="stage-head">
-            <div>
-              <h2>Earlier version: GuardedVault</h2>
-              <p>
-                <a href={explorerAddress(vault)} target="_blank" rel="noreferrer">
-                  <u>{vault}</u>
-                </a>
-              </p>
-            </div>
-            {badge("vault")}
-          </div>
           <p className="fine">
-            This vault held its own loan in a test token, and the fall below was a
-            drill. AaveGuard replaced it. The status is read from the Fuji RPC each
-            time this page opens. An even{" "}
-            <a href={explorerAddress(firstVault)} target="_blank" rel="noreferrer">
-              <u>earlier version</u>
-            </a>{" "}
-            used a price the owner set by hand.
+            * Fuji is Avalanche’s test network. Aave v3 and these transactions are
+            real, the AVAX and USDC are test tokens.
           </p>
-          {list(steps)}
         </section>
         <section className="panel">
           <div className="stage-head">
