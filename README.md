@@ -27,7 +27,7 @@
 | **Network** | Avalanche Fuji (43113), test AVAX and test USDC |
 | **L1 bonus claimed** | No |
 | **Tech stack** | Solidity, Aave v3, Chainlink, Next.js, React Flow, viem, FastAPI, Claude, Telegram Bot API |
-| **Team** | Solo builder: Aselimu, see [Team](#14-team) |
+| **Team** | Solo builder: Ahmet Selim Uğur, see [Team](#14-team) |
 | **Status** | The app tests real Aave v3 loans. `AaveGuard`, which protects a loan on Aave v3 Fuji, is deployed there and has run two protections, one triggered by the owner and one by the guardian. |
 
 ## 2. Event partner technologies
@@ -327,7 +327,7 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 
 | Name | Role in this project | GitHub | Contact (X / LinkedIn) |
 |---|---|---|---|
-| Aselimu | Solo builder: product, contract, agent, backend and frontend | [@Aselimu](https://github.com/Aselimu) | Via GitHub |
+| Ahmet Selim Uğur | Solo builder: product, contract, agent, backend and frontend | [@Aselimu](https://github.com/Aselimu) | Via GitHub |
 
 **After the hackathon:** DeFiFlow is built by one person, who plans to keep going if users ask for it. The first ten conversations decide what gets built next.
 
