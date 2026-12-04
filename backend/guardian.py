@@ -165,7 +165,7 @@ class Guardian:
 
     async def look(self, owner: str) -> tuple[dict, list[dict], dict]:
         if not self.vault:
-            raise GuardianError("No contract address is set in web/public/fuji.json yet.")
+            raise GuardianError("No contract address is set in backend/data/fuji.json yet.")
         guard = read_guard(await self.call(self.vault, call_data("getGuard(address)", owner)))
         if not guard["plan_hash"]:
             return guard, [], decide(guard, [], 0, 0)

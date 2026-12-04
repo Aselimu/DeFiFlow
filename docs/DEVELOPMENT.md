@@ -80,7 +80,7 @@ Three things are sent, all about the chain: a protection after its receipt was c
 
 You need an EVM wallet extension (Core or MetaMask) and about 1.5 test AVAX from the [Builder Console faucet](https://build.avax.network/console/primary-network/faucet). Test USDC can be borrowed in the app or comes from the [Circle faucet](https://faucet.circle.com).
 
-1. With `registryAddress` set to `null` in `web/public/fuji.json`, press **Deploy contract**. The app compares the on-chain code with the build output. Put the address in `registryAddress`: the guardian and other browsers read it from there.
+1. With `registryAddress` set to `null` in `web/public/fuji.json`, press **Deploy contract**. The app compares the on-chain code with the build output. Put the address in `registryAddress` there and in `backend/data/fuji.json`: other browsers read the first, the API and the guardian the second, because a host like Vercel ships only the backend folder. A test checks that both match.
 2. Without an Aave loan, **Supply AVAX** (through Aave's gateway) and **Borrow USDC**. The suggested amount starts at health factor 1.3. The loan is in your own Aave account.
 3. **Test on this loan**, run the flow, then **Approve plan and lock reserve**. The wallet first approves the exact USDC reserve, then `approvePlan` stores the rules and locks the reserve.
 4. **Run protection** executes the approved rule for the current health factor. Anyone may call it, but the caller chooses neither action nor amount. To see it without a market fall, approve a rule whose threshold is above the current health factor.

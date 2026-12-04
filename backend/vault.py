@@ -14,7 +14,9 @@ from .simulator import EXAMPLE, Loan, exact
 
 RPC = "https://api.avax-test.network/ext/bc/C/rpc"
 EXPLORER = "https://testnet.snowtrace.io/tx/"
-BUILD = Path(__file__).resolve().parent.parent / "web/public/registry-build.json"
+# Copies of web/public/registry-build.json and fuji.json: a host like Vercel ships only the backend folder.
+# tests/test_vault.py keeps them equal.
+BUILD = Path(__file__).resolve().parent / "data/registry-build.json"
 WAD = 10 ** 18
 NO_LIMIT = 2 ** 128 - 1
 MAX_RULES = 8

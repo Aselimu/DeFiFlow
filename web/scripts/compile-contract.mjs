@@ -47,3 +47,8 @@ for (const [file, data] of Object.entries({
     JSON.stringify(data, null, 2) + "\n",
   );
 }
+// The API reads its own copy, because a host may ship only the backend folder.
+writeFileSync(
+  new URL("../../backend/data/registry-build.json", import.meta.url),
+  readFileSync(new URL("../public/registry-build.json", import.meta.url)),
+);

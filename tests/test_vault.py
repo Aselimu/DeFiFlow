@@ -77,3 +77,13 @@ class VaultTest(TestCase):
             self.assertEqual(self.client.post("/vault/notify", json={"tx_hash": TX}).status_code, 409)
             receipt["logs"] = []
             self.assertEqual(self.client.post("/vault/notify", json={"tx_hash": "0x" + "cd" * 32}).status_code, 422)
+
+
+class CopiesTest(TestCase):
+    def test_backend_copies_match_the_web_files(self):
+        web = vault.BUILD.parent.parent.parent / "web/public"
+        self.assertEqual(json.loads(vault.BUILD.read_text()), json.loads((web / "registry-build.json").read_text()),
+                         "Run npm run contract, or copy web/public/registry-build.json to backend/data.")
+        self.assertEqual(json.loads((vault.BUILD.parent / "fuji.json").read_text())["registryAddress"],
+                         json.loads((web / "fuji.json").read_text())["registryAddress"],
+                         "Set the same registryAddress in backend/data/fuji.json and web/public/fuji.json.")

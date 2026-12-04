@@ -38,6 +38,8 @@ app = FastAPI(title="DeFiFlow", version="0.1.0", lifespan=lifespan)
 capacity = asyncio.Semaphore(4)
 chat_limit = ChatLimit(store)
 logger = logging.getLogger(__name__)
+# httpx logs every request URL, and the Telegram bot token is part of that URL.
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 @app.get("/health")
