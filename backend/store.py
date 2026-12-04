@@ -32,6 +32,12 @@ class Store:
 
 
 def configured_store() -> Store | None:
-    url = (os.getenv("KV_REST_API_URL") or os.getenv("UPSTASH_REDIS_REST_URL") or "").strip()
-    token = (os.getenv("KV_REST_API_TOKEN") or os.getenv("UPSTASH_REDIS_REST_TOKEN") or "").strip()
-    return Store(url, token) if url and token else None
+    """Vercel names the variables after the prefix chosen when connecting the database, KV_ by default."""
+    pairs = [("KV_REST_API_URL", "KV_REST_API_TOKEN"), ("UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN")]
+    pairs += [(name, name.removesuffix("_URL") + "_TOKEN") for name in sorted(os.environ)
+              if name.endswith(("_REST_API_URL", "_REDIS_REST_URL"))]
+    for url_name, token_name in pairs:
+        url, token = (os.getenv(url_name) or "").strip(), (os.getenv(token_name) or "").strip()
+        if url and token:
+            return Store(url, token)
+    return None
