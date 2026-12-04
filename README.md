@@ -20,8 +20,8 @@
 | **Event** | DeFi Hackathon · 4Vision × Team1 Türkiye · 2–5 Dec 2026 · Arkhaus İstanbul |
 | **Challenge / track** | DeFi Infrastructure & Risk, Lending & Yield |
 | **Short description** | DeFiFlow is for people who borrow against their AVAX. You describe how you want to be protected, an AI agent turns it into a visual flow, and the flow is tested on your own Aave loan, against three price falls and real AVAX crashes. You approve it once with your wallet. The contract then runs only the approved rules and can never spend more than the reserve you locked. |
-| **Repository** | TODO: public repository URL |
-| **Live demo** | TODO: URL of the deployed frontend |
+| **Repository** | [https://github.com/Aselimu/DeFiFlow](https://github.com/Aselimu/DeFiFlow) |
+| **Live demo** | [https://web-defiflow.vercel.app](https://web-defiflow.vercel.app) (web and API on Vercel, contract on Fuji) |
 | **Demo video** | TODO: 2.5 minutes at most |
 | **Pitch deck** | N/A |
 | **Network** | Avalanche Fuji (43113), test AVAX and test USDC |
@@ -241,8 +241,8 @@ Unaudited testnet code. Tests named below are in `web/scripts/guard.test.mjs` an
 **Prerequisites:** Python 3.11+, Node.js 22.13+, and a wallet with Fuji test AVAX from https://build.avax.network/console/primary-network/faucet. Commands are for Windows PowerShell.
 
 ```powershell
-git clone TODO: your repo URL
-cd TODO: repo folder
+git clone https://github.com/Aselimu/DeFiFlow.git
+cd DeFiFlow
 copy .env.example .env
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -301,7 +301,7 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 | Protection on mainnet | ❌ Not started | Needs a security review first |
 | Trading or swaps | ❌ Not started | Plans only repay debt or add collateral |
 | Wishlist for the full version | ✅ Working | Home page. Stores an email and the wanted features on the server, in Redis when hosted. No endpoint reads it back |
-| Public live demo | ❌ Not started | Runs locally |
+| Public live demo | ✅ Working | [https://web-defiflow.vercel.app](https://web-defiflow.vercel.app). Web and API on Vercel, state in Redis. On Vercel the guardian checks while a page that shows it is open; an outside once-a-minute timer is not set up yet |
 
 \* The stress test is a what-if calculation on the chosen loan, not a forecast. The backtest uses real hourly AVAX/USDT prices. Interest, gas, slippage and partial liquidation are not included.
 
