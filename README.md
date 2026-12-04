@@ -27,7 +27,7 @@
 | **Network** | Avalanche Fuji (43113), test AVAX and test USDC |
 | **L1 bonus claimed** | No |
 | **Tech stack** | Solidity, Aave v3, Chainlink, Next.js, React Flow, viem, FastAPI, Claude, Telegram Bot API |
-| **Team** | Solo builder, TODO: name, see [Team](#14-team) |
+| **Team** | Solo builder: Aselimu, see [Team](#14-team) |
 | **Status** | The app tests real Aave v3 loans. `AaveGuard`, which protects a loan on Aave v3 Fuji, is deployed there and has run two protections, one triggered by the owner and one by the guardian. |
 
 ## 2. Event partner technologies
@@ -145,7 +145,15 @@ The plan is at its starting point. The price, the split between free and paid, a
 
 ## 7. Demo
 
-TODO: screenshots of the key screens in `docs/assets/`.
+Captured from the live demo on 4 Dec 2026.
+
+| | |
+|---|---|
+| ![Home page](docs/assets/01-home.png) **Home.** Describe what to protect, or open the playground. | ![Live loan and health factor formula](docs/assets/02-live-loan.png) **Live loan.** The playground reads our Aave v3 loan on Fuji and shows how the health factor is computed. |
+| ![Stress test fails at AVAX -30%](docs/assets/03-stress-test-fail.png) **Stress test\*.** With debt raised to 1.02 USD, AVAX −30% fails: health factor 1.006, below the 1.05 target. | ![The agent fixes the plan](docs/assets/04-agent-fix.png) **Agent fix.** Claude proposes a change inside the budget and tests it: 3/3 scenarios pass. |
+| ![FTX crash replay](docs/assets/05-crash-replay.png) **Crash replay\*.** The sample plan on an example loan over the FTX collapse: health factor 1.14 with the plan, liquidated without it. | ![On-chain page](docs/assets/06-onchain.png) **On-chain.** The budget is enforced by the AaveGuard contract, and the guardian agent watches approved loans. |
+
+\* A what-if on the loan, not a forecast. Crash replays use real hourly AVAX prices; interest, gas, slippage and partial liquidation are not included.
 
 **How to try it:** you need Core or another EVM wallet extension with about 1.5 test AVAX from the [faucet](https://build.avax.network/console/primary-network/faucet).
 
@@ -319,7 +327,7 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 
 | Name | Role in this project | GitHub | Contact (X / LinkedIn) |
 |---|---|---|---|
-| TODO | TODO | TODO | TODO |
+| Aselimu | Solo builder: product, contract, agent, backend and frontend | [@Aselimu](https://github.com/Aselimu) | Via GitHub |
 
 **After the hackathon:** DeFiFlow is built by one person, who plans to keep going if users ask for it. The first ten conversations decide what gets built next.
 
