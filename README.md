@@ -327,7 +327,7 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 
 | Name | Role in this project | GitHub | Contact (X / LinkedIn) |
 |---|---|---|---|
-| Ahmet Selim Uğur | Solo builder: product, contract, agent, backend and frontend | [@Aselimu](https://github.com/Aselimu) | Via GitHub |
+| Ahmet Selim Uğur | Solo builder: product, contract, agent, backend and frontend | [@Aselimu](https://github.com/Aselimu) | [LinkedIn](https://www.linkedin.com/in/ahmet-selim-u%C4%9Fur-98499b2a0/) |
 
 **After the hackathon:** DeFiFlow is built by one person, who plans to keep going if users ask for it. The first ten conversations decide what gets built next.
 
