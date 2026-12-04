@@ -190,9 +190,9 @@ flowchart LR
 | `backend/designer.py`, `backend/agents.py` | Budget check, Claude client | Python |
 | `backend/vault.py` | Flow to on-chain rules, receipt verification | Python, httpx |
 | `backend/guardian.py` | Watches enrolled loans, calls `protect` when an approved rule matches, sends alerts | Python, httpx, eth-account |
-| `backend/hosted.py`, `backend/store.py` | The same guardian on Vercel: checks run during requests, state and lock in Redis | Python, Upstash Redis |
+| `backend/hosted.py`, `backend/store.py` | The same guardian on Vercel: checks run during requests, state and lock in Redis | Python, Redis (Upstash or Redis Cloud) |
 | `backend/alerts.py` | Telegram delivery | Python, httpx |
-| `backend/wishlist.py` | Stores who wants the full version and which features | Python, Upstash Redis |
+| `backend/wishlist.py` | Stores who wants the full version and which features | Python, Redis (Upstash or Redis Cloud) |
 | `web/` | Home, playground, backtest, run history, on-chain page, wallet transactions | Next.js, React Flow, viem |
 
 **Key flows:** On **Approve plan and lock reserve**, `/vault/plan` tests the flow again and converts each route to an intervention into one health factor range. The wallet approves the exact USDC amount and calls `approvePlan`, which stores the rules, locks the reserve and logs the report and plan hashes. `protect` reads the health factor from Aave, finds the first matching rule, and repays USDC or supplies AVAX for the owner from the reserve. It reverts if the health factor did not improve. The server then checks the receipt and that the emitting contract runs exactly our bytecode before it sends a Telegram message.

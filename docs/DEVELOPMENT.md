@@ -21,7 +21,7 @@ This opens the [landing page](http://127.0.0.1:3000), the [playground](http://12
 
 Both parts run on Vercel, as two projects from the same repository.
 
-1. **API project:** import the repository and keep the root as Root Directory. `vercel.json` selects FastAPI and `server.py` is the entry point. In **Storage**, create an Upstash Redis database and connect it; that adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Enter `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` and `GUARDIAN_PRIVATE_KEY` as environment variables. Redeploy, then open `/health` and `/guardian`.
+1. **API project:** import the repository and keep the root as Root Directory. `vercel.json` selects FastAPI and `server.py` is the entry point. In **Storage**, create a Redis database and connect it. Upstash adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`, Redis Cloud a `redis://` address such as `KV_REDIS_URL`; `backend/store.py` finds either, under any prefix. Enter `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` and `GUARDIAN_PRIVATE_KEY` as environment variables. Redeploy, then open `/health` and `/guardian`.
 2. **Web project:** import the same repository again with **Root Directory** `web`, and set `DEFIFLOW_API_URL` to the https address of the API project. It needs no secret. Redeploy after changing the address, because it is read at build time.
 3. **Timer:** let a service such as cron-job.org open `https://<api project>/guardian` once a minute. Vercel's own timer runs once a day on the Hobby plan.
 4. Run only one guardian per key. When the host is live, empty `GUARDIAN_PRIVATE_KEY` in the local `.env`: two guardians could trigger the same rule twice.
