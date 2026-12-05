@@ -431,6 +431,28 @@ html {
 .proof .button {
   color: var(--ink);
 }
+.demo-video {
+  scroll-margin-top: 100px;
+}
+.demo-video-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.demo-video h2 {
+  font-size: 1.6rem;
+  margin: 4px 0 0;
+}
+.demo-video video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  background: var(--ink);
+}
 @supports (animation-timeline: view()) {
   .reveal {
     animation: lift linear both;

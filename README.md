@@ -22,7 +22,7 @@
 | **Short description** | DeFiFlow is for people who borrow against their AVAX. You describe how you want to be protected, an AI agent turns it into a visual flow, and the flow is tested on your own Aave loan, against three price falls and real AVAX crashes. You approve it once with your wallet. The contract then runs only the approved rules and can never spend more than the reserve you locked. |
 | **Repository** | [https://github.com/Aselimu/DeFiFlow](https://github.com/Aselimu/DeFiFlow) |
 | **Live demo** | [https://web-defiflow.vercel.app](https://web-defiflow.vercel.app) (web and API on Vercel, contract on Fuji) |
-| **Demo video** | TODO: 2.5 minutes at most |
+| **Demo video** | [https://web-defiflow.vercel.app/demo](https://web-defiflow.vercel.app/demo) (2:20, full screen; also on the home page above the roadmap) |
 | **Pitch deck** | N/A |
 | **Network** | Avalanche Fuji (43113), test AVAX and test USDC |
 | **L1 bonus claimed** | No |

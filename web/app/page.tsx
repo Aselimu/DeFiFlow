@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
+  Expand,
   FlaskConical,
   Rewind,
   ShieldCheck,
@@ -201,6 +202,30 @@ export default function Home() {
             See the transactions
             <ArrowRight size={16} />
           </Link>
+        </section>
+
+        <section
+          id="demo-video"
+          className="panel demo-video reveal"
+          aria-labelledby="demo-video-title"
+        >
+          <div className="demo-video-head">
+            <div>
+              <div className="eyebrow">DEMO VIDEO · 2:20</div>
+              <h2 id="demo-video-title">See DeFiFlow protect a loan</h2>
+            </div>
+            <Link href="/demo" className="button">
+              <Expand size={16} />
+              Watch full screen
+            </Link>
+          </div>
+          <video
+            src="/demo/defiflow-demo.mp4"
+            poster="/demo/poster.jpg"
+            controls
+            playsInline
+            preload="metadata"
+          />
         </section>
 
         <Roadmap />

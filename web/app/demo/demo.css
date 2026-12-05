@@ -1,0 +1,33 @@
+.demo-full {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0b0c0f;
+}
+.demo-full video {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  object-fit: contain;
+  background: #0b0c0f;
+}
+.demo-back {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffffff1f;
+  color: white;
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+}
+.demo-back:hover {
+  background: #ffffff33;
+}

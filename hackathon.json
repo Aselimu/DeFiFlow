@@ -18,7 +18,7 @@
   ],
   "links": {
     "repository": "https://github.com/Aselimu/DeFiFlow",
-    "demoVideo": "TODO: public link, 2.5 minutes at most",
+    "demoVideo": "https://web-defiflow.vercel.app/demo",
     "liveDemo": "https://web-defiflow.vercel.app",
     "pitchDeck": ""
   },
