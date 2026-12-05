@@ -211,7 +211,7 @@ export default function Home() {
         >
           <div className="demo-video-head">
             <div>
-              <div className="eyebrow">DEMO VIDEO · 2:20</div>
+              <div className="eyebrow">DEMO VIDEO · 2:26</div>
               <h2 id="demo-video-title">See DeFiFlow protect a loan</h2>
             </div>
             <Link href="/demo" className="button">
