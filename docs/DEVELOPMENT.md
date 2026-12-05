@@ -141,8 +141,6 @@ Browser / viem          wallet approval
 
 The playground opens with `demoLoan` in `web/lib/loan.ts`, our own loan on Aave v3 Fuji, read live. The sample flow and budget are resized to it. The sample plan on the home and backtest pages uses an example loan: 100 AVAX at 15 USD, 876 USD of debt, health factor 1.25 under the 73% mainnet threshold. Target health factor 1.05.
 
-The visual flow, block validation and execution-trace ideas build on [FlowForge](https://github.com/try-flowforge).
-
 ## Checks
 
 ```powershell

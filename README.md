@@ -85,6 +85,14 @@ The code of `AaveGuard` on Fuji was compared with our build and matched.
 
 N/A: we run on C-Chain.
 
+## 4. Built at the event
+
+- **First commit of the project:** 3 Dec 2026, 16:11 Istanbul (UTC+3), after kickoff on 2 Dec 2026 at 19:00. The code was not under version control before that, so the history starts later than the work: both retired prototypes were deployed on Fuji on the evening of 2 Dec 2026, also after kickoff (section 3.2).
+- **Open-source libraries / starter kits:** Next.js, React, [React Flow](https://reactflow.dev), [viem](https://viem.sh), lucide-react and Plus Jakarta Sans for the web app; FastAPI, Pydantic, httpx, uvicorn, the Anthropic Python SDK, eth-account and redis for the API; solc-js and `@ethereumjs/vm` for the contract tests. Repository structure: [DeFi Hackathon template](https://github.com/Zireaelst/defi-hackathon-template).
+- **How you used AI:** Codex and Claude Code for the contract, tests, API, frontend, documentation and the demo video. Claude is also part of the product: the strategy agent that drafts and revises plans (section 10).
+
+---
+
 ## 5. Problem
 
 **Borrowing against AVAX is easy. Surviving the next crash is not.**
