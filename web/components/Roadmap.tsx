@@ -10,7 +10,7 @@ const rows: { area: string; now: Item[]; next: string; full: string }[] = [
     area: "Plan",
     now: [
       { text: "No-code canvas with a budget gate" },
-      { text: "Claude agent that drafts, tests and revises", fresh: true },
+      { text: "DeFiFlow AI agent that drafts, tests and revises", fresh: true },
     ],
     next: "A “sell AVAX and repay” block",
     full: "Trading workflows under the same limits",

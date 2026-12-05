@@ -2,7 +2,7 @@
 
 <img src="docs/assets/logo.svg" alt="DeFiFlow logo" width="72">
 
-**DeFiFlow is no-code agentic workflow automation for the AVAX ecosystem. Its first workflow protects a loan: describe a plan in plain words, crash-test it on real AVAX prices, and let a contract on Avalanche enforce exactly that plan on your own Aave v3 loan.**
+**DeFiFlow brings no-code agentic workflows to the AVAX ecosystem. Its first workflow protects a loan: describe a plan in plain words, crash-test it on real AVAX prices, and let a contract on Avalanche enforce exactly that plan on your own Aave v3 loan.**
 
 - **An AI agent that cannot overspend.** It builds and tests the plan, and the contract holds the limit.
 - **Tested on real crashes.** Hour by hour, over five AVAX crises and the last 7, 30 and 90 days.
@@ -308,7 +308,7 @@ Then open http://127.0.0.1:3000/playground. More detail is in [docs/DEVELOPMENT.
 | Sample plan on the home and backtest pages | 🧪 Mocked | Uses an example loan, labelled EXAMPLE LOAN: 100 AVAX at 15 USD with 876 USD of debt, health factor 1.25. The prices it is replayed on are real* |
 | Protection on mainnet | ❌ Not started | Needs a security review first |
 | Trading or swaps | ❌ Not started | Plans only repay debt or add collateral |
-| Wishlist for the full version | ✅ Working | Home page. Stores an email and the wanted features on the server, in Redis when hosted. No endpoint reads it back |
+| Wishlist for the full version | ✅ Working | Home page. Stores an email and the wanted features on the server, in Redis when hosted, and emails each signup to the team when Resend is configured. No endpoint reads it back |
 | Public live demo | ✅ Working | [https://web-defiflow.vercel.app](https://web-defiflow.vercel.app). Web and API on Vercel, state in Redis. On Vercel the guardian checks while a page that shows it is open; an outside once-a-minute timer is not set up yet |
 
 \* The stress test is a what-if calculation on the chosen loan, not a forecast. The backtest uses real hourly AVAX/USDT prices. Interest, gas, slippage and partial liquidation are not included.

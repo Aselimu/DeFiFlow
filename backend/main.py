@@ -113,6 +113,7 @@ async def join_wishlist(wish: wishlist.Wish):
         await wishlist.add(wish, store)
     except (StoreError, wishlist.WishlistFull) as error:
         raise HTTPException(503, str(error)) from None
+    await wishlist.notify(wish)
     return {"joined": True}
 
 

@@ -54,7 +54,7 @@ export default function GuardianPanel() {
                 ? ` every ${data.interval} seconds`
                 : " every few seconds while this page is open, and otherwise when an outside timer calls it,")}{" "}
             and calls <code>protect</code> when an approved rule matches. Code
-            decides and the contract enforces. Claude only reviews afterwards.
+            decides and the contract enforces. DeFiFlow AI only reviews afterwards.
           </p>
         </div>
         {data && (
@@ -173,7 +173,7 @@ export default function GuardianPanel() {
                     <p className="guard-review">
                       <Bot size={15} />
                       <span>
-                        <b>Claude:</b> {e.review}
+                        <b>DeFiFlow AI:</b> {e.review}
                       </span>
                     </p>
                   )}

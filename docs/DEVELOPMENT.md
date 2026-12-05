@@ -134,7 +134,7 @@ Browser / viem          wallet approval
 | `backend/vault.py` | Turns a tested flow into contract rules, and verifies protection receipts on Fuji. |
 | `backend/guardian.py` | Background agent that triggers approved rules and sends alerts. |
 | `backend/hosted.py`, `backend/store.py` | The guardian without a background process, and its Redis memory. |
-| `backend/wishlist.py` | Home page wishlist. Locally in `backend/data/wishlist.json`, hosted in the Redis hash `defiflow:wishlist`. |
+| `backend/wishlist.py` | Home page wishlist. Locally in `backend/data/wishlist.json`, hosted in the Redis hash `defiflow:wishlist`. With `RESEND_API_KEY` and `WISHLIST_EMAIL_TO` set, each signup is also emailed to the owner. |
 | `backend/limits.py` | Message limits of the agent. |
 | `contracts/AaveGuard.sol` | Stores the rules and the reserve for a loan in Aave v3, and repays or supplies for its owner. Extends `ReportRegistry.sol`, which logs the report and plan hashes. |
 | `web/` | Landing page, playground, backtest, on-chain page and run history. Run history lives in the browser's local storage. |

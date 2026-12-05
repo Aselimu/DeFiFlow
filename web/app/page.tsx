@@ -55,7 +55,7 @@ export default function Home() {
       <main className="site">
         <section className="home-hero">
           <div className="hero-tag">
-            no-code agentic workflow automation for the AVAX ecosystem
+            no-code agentic workflows for the AVAX ecosystem
           </div>
           <h1>Crash-test your loan before the market does.</h1>
           <p>

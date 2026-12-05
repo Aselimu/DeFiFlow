@@ -149,7 +149,7 @@ export default function Chat({
           Strategy agent
           {mode && (
             <em className="meta-tag">
-              {mode === "llm" ? "Claude" : "Off, no AI key"}
+              {mode === "llm" ? "DeFiFlow AI" : "Off, no AI key"}
             </em>
           )}
         </span>

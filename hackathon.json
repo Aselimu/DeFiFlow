@@ -3,7 +3,7 @@
   "event": "defi-hackathon-2026-12",
   "project": {
     "name": "DeFiFlow",
-    "oneLiner": "DeFiFlow is no-code agentic workflow automation for the AVAX ecosystem. First workflow: test a protection plan on your own Aave loan and let a contract enforce it.",
+    "oneLiner": "DeFiFlow brings no-code agentic workflows to the AVAX ecosystem. First workflow: test a protection plan on your own Aave loan and let a contract enforce it.",
     "tracks": [
       "infra",
       "lending"

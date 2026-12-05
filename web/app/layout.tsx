@@ -4,7 +4,7 @@ import "./style.css";
 export const metadata: Metadata = {
   title: "DeFiFlow · no-code agentic workflows for the AVAX ecosystem",
   description:
-    "DeFiFlow is no-code agentic workflow automation for the AVAX ecosystem. Build a loan protection workflow with an AI agent, replay it over real crashes and enforce it with a contract on Avalanche Fuji.",
+    "DeFiFlow brings no-code agentic workflows to the AVAX ecosystem. Build a loan protection workflow with an AI agent, replay it over real crashes and enforce it with a contract on Avalanche Fuji.",
 };
 export default function RootLayout({
   children,
